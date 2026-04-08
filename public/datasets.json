@@ -1,50 +1,86 @@
 [
-  { 
-    "repo": "Gongsta/trlc_tshirt_folding",                      
-    "preview_key": "observation.images.top" 
+  {
+    "repo": "Gongsta/trlc_tshirt_folding",
+    "preview_key": "observation.images.top",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "Gongsta/trlc_tshirt_folding_impedance",                      
-    "preview_key": "observation.images.top" 
+  {
+    "repo": "Gongsta/trlc_tshirt_folding_impedance",
+    "preview_key": "observation.images.top",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "apaszynska/merged_diffrenet_grips",                      
-    "preview_key": "observation.images.camera_2" 
+  {
+    "repo": "apaszynska/merged_diffrenet_grips",
+    "preview_key": "observation.images.camera_2",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "apaszynska/portafilter-regrasp-v6-slow-sticker-merged-remapped-clean",                      
-    "preview_key": "observation.images.camera_0" 
+  {
+    "repo": "apaszynska/portafilter-regrasp-v6-slow-sticker-merged-remapped-clean",
+    "preview_key": "observation.images.camera_0",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "Zasha01/dk1_left_data",                      
-    "preview_key": "observation.images.cam_context" 
+  {
+    "repo": "Zasha01/dk1_left_data",
+    "preview_key": "observation.images.cam_context",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "sfeduniak/towel-1603",                      
-    "preview_key": "observation.images.cam_context" 
+  {
+    "repo": "sfeduniak/towel-1603",
+    "preview_key": "observation.images.cam_context",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "dopaul/pcb_placement_v1",                      
-    "preview_key": "observation.images.top" 
+  {
+    "repo": "dopaul/pcb_placement_v1",
+    "preview_key": "observation.images.top",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "sfeduniak/packing-suboptimal-1803",                      
-    "preview_key": "observation.images.cam_context" 
+  {
+    "repo": "sfeduniak/packing-suboptimal-1803",
+    "preview_key": "observation.images.cam_context",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "FabianKerj/dualarm-pretrain-417ep",                      
-    "preview_key": "observation.images.base_0" 
+  {
+    "repo": "FabianKerj/dualarm-pretrain-417ep",
+    "preview_key": "observation.images.base_0",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "FabianKerj/pink_cap_merged",                      
-    "preview_key": "observation.images.head" 
+  {
+    "repo": "FabianKerj/pink_cap_merged",
+    "preview_key": "observation.images.head",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "andreaskoepf/dk1_duplo_disassembly",                      
-    "preview_key": "observation.images.head" 
+  {
+    "repo": "andreaskoepf/dk1_duplo_disassembly",
+    "preview_key": "observation.images.head",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   },
-  { 
-    "repo": "andreaskoepf/robotwin_dk1_realcam_stack_blocks_two",                      
-    "preview_key": "observation.images.head" 
+  {
+    "repo": "andreaskoepf/robotwin_dk1_realcam_stack_blocks_two",
+    "preview_key": "observation.images.head",
+    "tier": "A",
+    "setup": "bimanual",
+    "simulation": false
   }
 ]
