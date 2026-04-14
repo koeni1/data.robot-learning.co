@@ -2,85 +2,470 @@
   {
     "repo": "Gongsta/trlc_tshirt_folding",
     "preview_key": "observation.images.top",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": true,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "Gongsta/trlc_tshirt_folding_impedance",
     "preview_key": "observation.images.top",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "apaszynska/merged_diffrenet_grips",
     "preview_key": "observation.images.camera_2",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "apaszynska/portafilter-regrasp-v6-slow-sticker-merged-remapped-clean",
     "preview_key": "observation.images.camera_0",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": true,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "Zasha01/dk1_left_data",
     "preview_key": "observation.images.cam_context",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "sfeduniak/towel-1603",
     "preview_key": "observation.images.cam_context",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "dopaul/pcb_placement_v1",
     "preview_key": "observation.images.top",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "sfeduniak/packing-suboptimal-1803",
     "preview_key": "observation.images.cam_context",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "FabianKerj/dualarm-pretrain-417ep",
     "preview_key": "observation.images.base_0",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "FabianKerj/pink_cap_merged",
     "preview_key": "observation.images.head",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "andreaskoepf/dk1_duplo_disassembly",
     "preview_key": "observation.images.head",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
   },
   {
     "repo": "andreaskoepf/robotwin_dk1_realcam_stack_blocks_two",
     "preview_key": "observation.images.head",
-    "tier": "A",
-    "setup": "bimanual",
-    "simulation": false
+    "featured": false,
+    "simulation": true,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pinkthing_reward1_10",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Zasha01/cube_transfer_final",
+    "preview_key": "observation.images.context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Zasha01/lego_cube",
+    "preview_key": "observation.images.context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Zasha01/lego_cube_final",
+    "preview_key": "observation.images.context",
+    "featured": true,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pingpongV2",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pingpong",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pingpongV33",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pingpongred1",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pingpongmerged4",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pingpongmegamerge",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/plasticcuprepeat1",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/mandminbox",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-to-grinder-regrasp-merged-local",
+    "preview_key": "observation.images.camera_2",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-to-grinder-regrasp-v3",
+    "preview_key": "observation.images.camera_2",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-to-grinder-regrasp-v5",
+    "preview_key": "observation.images.camera_2",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-to-grinder-regrasp-v6-with-sticker-2",
+    "preview_key": "observation.images.camera_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/merged-slow-regrasp-200ep-fixed",
+    "preview_key": "observation.images.camera_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-regrasp-v6-slow-sticker-merged",
+    "preview_key": "observation.images.camera_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-regrasp-v6-slow-sticker-merged-remapped",
+    "preview_key": "observation.images.camera_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "apaszynska/portafilter-to-grinder-regrasp-v3-camswapped-clean",
+    "preview_key": "observation.images.camera_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/dk1_domino_sorting_001",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/e7_dagger",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/e7-tshirt-folding",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/dk1_2026-03-02",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/dk1_2026-02-28",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/dk1_2026-03-01",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/dk1_2026-03-03",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/plasticinbox50episodesimpedance",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "FabianKerj/dualarm-pretrain-127ep",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/mandminbox-augmented-2x",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/dagger_dk1_tshirt_corrections",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Gongsta/krish-simpler-tshirt",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/dk1_golfball_into_cup",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/dk1_flip_coaster",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/bottle_test",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": true,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/robotwin_dk1_realcam_randomized_100",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": true,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/dk1_duplo_disassembly_2026-04-04",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "andreaskoepf/dk1_duplo_sorting_by_size_2026-04-05",
+    "preview_key": "observation.images.head",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/dhl_0310",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/towel_deploy_1703",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/towel-1",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/pi05_towel_recovery_0503",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/towel_deploy_1803",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/towels_0310",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/pi05_towel_recovery_0603",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/towel-2",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Themistoflix/ginger_dk1",
+    "preview_key": "observation.images.top",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "Themistoflix/ginger_dk1_v2",
+    "preview_key": "observation.images.top",
+    "featured": true,
+    "simulation": false,
+    "bimanual": false
+  },
+  {
+    "repo": "zenlon/DK1_dataset_2",
+    "preview_key": "observation.images.front",
+    "featured": false,
+    "simulation": false,
+    "bimanual": false
+  },
+  {
+    "repo": "Zasha01/pick-and-place-boxes",
+    "preview_key": "observation.images.context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": false
+  },
+  {
+    "repo": "qualiaadmin/pinkthing_reward1_26",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "qualiaadmin/pinkthing_reward1_22",
+    "preview_key": "observation.images.base_0",
+    "featured": false,
+    "simulation": false,
+    "bimanual": true
+  },
+  {
+    "repo": "sfeduniak/bottle_pick_place",
+    "preview_key": "observation.images.cam_context",
+    "featured": false,
+    "simulation": false,
+    "bimanual": false
+  },
+  {
+    "repo": "sfeduniak/eggs_transfer",
+    "preview_key": "observation.images.cam_wrist",
+    "featured": false,
+    "simulation": false,
+    "bimanual": false
+  },
+    {
+    "repo": "djkesu/tshirt-folding",
+    "preview_key": "observation.images.cam_wrist",
+    "featured": false,
+    "simulation": false,
+    "bimanual": false
   }
 ]

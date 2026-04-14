@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import LazyVideo from '@/app/components/LazyVideo'
 
 type SortKey = 'name' | 'episodes'
@@ -11,6 +11,16 @@ interface Dataset {
   repo: string
   episodes: number | null
   preview_key: string
+  simulation: boolean
+  bimanual: boolean
+  featured: boolean
+}
+
+interface Filters {
+  featuredOnly: boolean
+  simulation: boolean | null
+  bimanual: boolean | null
+  minEpisodes: number | null
 }
 
 function hfUrl(repo: string) {
@@ -25,6 +35,24 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
   const [sortKey, setSortKey] = useState<SortKey>('episodes')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
   const [view, setView] = useState<ViewMode>('grid')
+  const [filterOpen, setFilterOpen] = useState(false)
+  const [filters, setFilters] = useState<Filters>({
+    featuredOnly: true,
+    simulation: null,
+    bimanual: null,
+    minEpisodes: null,
+  })
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setFilterOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   function handleSort(key: SortKey) {
     if (sortKey === key) {
@@ -35,13 +63,29 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
     }
   }
 
+  function setFilter<K extends keyof Filters>(key: K, value: Filters[K]) {
+    setFilters(f => ({ ...f, [key]: value }))
+  }
+
+  const activeFilterCount = [
+    filters.featuredOnly,
+    filters.simulation !== null,
+    filters.bimanual !== null,
+    filters.minEpisodes !== null,
+  ].filter(Boolean).length
+
   const sorted = useMemo(() => {
-    return [...datasets].sort((a, b) => {
+    let result = datasets
+    if (filters.featuredOnly) result = result.filter(d => d.featured)
+    if (filters.simulation !== null) result = result.filter(d => d.simulation === filters.simulation)
+    if (filters.bimanual !== null) result = result.filter(d => d.bimanual === filters.bimanual)
+    if (filters.minEpisodes !== null) result = result.filter(d => (d.episodes ?? 0) >= filters.minEpisodes!)
+    return [...result].sort((a, b) => {
       const mul = sortDir === 'asc' ? 1 : -1
       if (sortKey === 'episodes') return mul * ((a.episodes ?? -1) - (b.episodes ?? -1))
       return mul * a.repo.localeCompare(b.repo)
     })
-  }, [datasets, sortKey, sortDir])
+  }, [datasets, filters, sortKey, sortDir])
 
   function SortIcon({ col }: { col: SortKey }) {
     if (sortKey !== col) return <span className="text-zinc-400">↕</span>
@@ -52,10 +96,77 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
   const btnActive = 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
   const btnInactive = 'border-zinc-200 text-zinc-600 hover:border-zinc-400 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500'
 
+  const optionActive = 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+  const optionInactive = 'border-zinc-200 text-zinc-600 hover:border-zinc-400 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500'
+  const optionBase = 'px-3 py-1 rounded-full border text-sm transition-colors cursor-pointer'
+
   return (
     <div className="w-full">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2 mb-6 text-sm">
+
+        {/* Filter dropdown */}
+        <div className="relative" ref={dropdownRef}>
+          <button
+            onClick={() => setFilterOpen(o => !o)}
+            className={`${btnBase} ${filterOpen ? btnActive : btnInactive}`}
+          >
+            <FilterIcon />
+            Filter
+            {activeFilterCount > 0 && (
+              <span className={`ml-1 flex h-4 w-4 items-center justify-center rounded-full text-xs ${filterOpen ? 'bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100' : 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'}`}>
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          {filterOpen && (
+            <div className="absolute left-0 top-full z-20 mt-2 w-64 rounded-xl border border-zinc-200 bg-white p-4 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+              {/* Featured */}
+              <div className="mb-4">
+                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">Show</p>
+                <div className="flex gap-2">
+                  <button onClick={() => setFilter('featuredOnly', true)} className={`${optionBase} ${filters.featuredOnly ? optionActive : optionInactive}`}>Featured</button>
+                  <button onClick={() => setFilter('featuredOnly', false)} className={`${optionBase} ${!filters.featuredOnly ? optionActive : optionInactive}`}>All</button>
+                </div>
+              </div>
+
+              {/* Simulation */}
+              <div className="mb-4">
+                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">Simulation</p>
+                <div className="flex gap-2">
+                  <button onClick={() => setFilter('simulation', null)} className={`${optionBase} ${filters.simulation === null ? optionActive : optionInactive}`}>Any</button>
+                  <button onClick={() => setFilter('simulation', false)} className={`${optionBase} ${filters.simulation === false ? optionActive : optionInactive}`}>Real</button>
+                  <button onClick={() => setFilter('simulation', true)} className={`${optionBase} ${filters.simulation === true ? optionActive : optionInactive}`}>Sim</button>
+                </div>
+              </div>
+
+              {/* Bimanual */}
+              <div className="mb-4">
+                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">Arms</p>
+                <div className="flex gap-2">
+                  <button onClick={() => setFilter('bimanual', null)} className={`${optionBase} ${filters.bimanual === null ? optionActive : optionInactive}`}>Any</button>
+                  <button onClick={() => setFilter('bimanual', true)} className={`${optionBase} ${filters.bimanual === true ? optionActive : optionInactive}`}>Bimanual</button>
+                  <button onClick={() => setFilter('bimanual', false)} className={`${optionBase} ${filters.bimanual === false ? optionActive : optionInactive}`}>Single</button>
+                </div>
+              </div>
+
+              {/* Min episodes */}
+              <div>
+                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">Min episodes</p>
+                <div className="flex gap-2 flex-wrap">
+                  {([null, 50, 100, 200] as (number | null)[]).map(n => (
+                    <button key={String(n)} onClick={() => setFilter('minEpisodes', n)} className={`${optionBase} ${filters.minEpisodes === n ? optionActive : optionInactive}`}>
+                      {n === null ? 'Any' : `${n}+`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Sort */}
         <span className="text-zinc-500 dark:text-zinc-400">Sort by</span>
         {(['name', 'episodes'] as SortKey[]).map(key => (
           <button
@@ -84,7 +195,7 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
             <ListIcon />
           </button>
           <span className="ml-2 text-zinc-400 dark:text-zinc-500">
-            {datasets.length} datasets
+            {sorted.length} datasets
           </span>
         </div>
       </div>
@@ -154,6 +265,14 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
         </div>
       )}
     </div>
+  )
+}
+
+function FilterIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 2.5h12M3.5 7h7M6 11.5h2" />
+    </svg>
   )
 }
 
