@@ -410,7 +410,7 @@
     "preview_key": "observation.images.top",
     "featured": false,
     "simulation": false,
-    "bimanual": true
+    "bimanual": false
   },
   {
     "repo": "Themistoflix/ginger_dk1_v2",

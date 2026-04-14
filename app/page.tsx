@@ -1,17 +1,28 @@
 import datasetsConfig from '@/public/datasets.json'
 import DatasetExplorer from '@/app/components/DatasetExplorer'
+import Leaderboard from '@/app/components/Leaderboard'
 
-async function fetchEpisodes(repo: string): Promise<number | null> {
+interface DatasetMeta {
+  episodes: number | null
+  frames: number | null
+  fps: number | null
+}
+
+async function fetchMeta(repo: string): Promise<DatasetMeta> {
   try {
     const res = await fetch(
       `https://huggingface.co/datasets/${repo}/resolve/main/meta/info.json`,
       { next: { revalidate: 3600 } }
     )
-    if (!res.ok) return null
+    if (!res.ok) return { episodes: null, frames: null, fps: null }
     const data = await res.json()
-    return data.total_episodes ?? null
+    return {
+      episodes: data.total_episodes ?? null,
+      frames: data.total_frames ?? null,
+      fps: data.fps ?? null,
+    }
   } catch {
-    return null
+    return { episodes: null, frames: null, fps: null }
   }
 }
 
@@ -19,7 +30,7 @@ export default async function Home() {
   const datasets = await Promise.all(
     datasetsConfig.map(async (ds) => ({
       ...ds,
-      episodes: await fetchEpisodes(ds.repo),
+      ...(await fetchMeta(ds.repo)),
     }))
   )
 
@@ -34,6 +45,7 @@ export default async function Home() {
             A curated collection of datasets recorded with The Robot Learning Company's TRLC-DK1.
           </p>
         </header>
+        <Leaderboard datasets={datasets} />
         <DatasetExplorer datasets={datasets} />
       </div>
     </div>

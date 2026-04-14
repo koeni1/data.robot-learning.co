@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useRef, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import LazyVideo from '@/app/components/LazyVideo'
 
 type SortKey = 'name' | 'episodes'
@@ -32,6 +33,7 @@ function previewUrl(repo: string, preview_key: string) {
 }
 
 export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
+  const router = useRouter()
   const [sortKey, setSortKey] = useState<SortKey>('episodes')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
   const [view, setView] = useState<ViewMode>('grid')
@@ -42,12 +44,31 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
     bimanual: null,
     minEpisodes: null,
   })
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [activeIdx, setActiveIdx] = useState(-1)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const searchRef = useRef<HTMLDivElement>(null)
+  const searchInputRef = useRef<HTMLInputElement>(null)
+
+  const allUsernames = useMemo(() => {
+    const names = Array.from(new Set(datasets.map(d => d.repo.split('/')[0])))
+    return names.sort((a, b) => a.localeCompare(b))
+  }, [datasets])
+
+  const suggestions = useMemo(() => {
+    if (!searchQuery.trim()) return allUsernames
+    const q = searchQuery.toLowerCase()
+    return allUsernames.filter(n => n.toLowerCase().includes(q))
+  }, [allUsernames, searchQuery])
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setFilterOpen(false)
+      }
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setSearchOpen(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -104,6 +125,48 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
     <div className="w-full">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2 mb-6 text-sm">
+
+        {/* Contributor search */}
+        <div className="relative" ref={searchRef}>
+          <div className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 focus-within:border-zinc-400 dark:focus-within:border-zinc-500 transition-colors">
+            <SearchIcon />
+            <input
+              ref={searchInputRef}
+              type="text"
+              placeholder="Search contributors…"
+              value={searchQuery}
+              className="w-36 bg-transparent text-zinc-700 placeholder-zinc-400 outline-none dark:text-zinc-300 dark:placeholder-zinc-600"
+              onChange={e => { setSearchQuery(e.target.value); setSearchOpen(true); setActiveIdx(-1) }}
+              onFocus={() => setSearchOpen(true)}
+              onKeyDown={e => {
+                if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIdx(i => Math.min(i + 1, suggestions.length - 1)) }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIdx(i => Math.max(i - 1, 0)) }
+                else if (e.key === 'Enter' && suggestions.length > 0) {
+                  const name = activeIdx >= 0 ? suggestions[activeIdx] : suggestions[0]
+                  router.push(`/user/${name}`)
+                  setSearchOpen(false)
+                  setSearchQuery('')
+                }
+                else if (e.key === 'Escape') { setSearchOpen(false); searchInputRef.current?.blur() }
+              }}
+            />
+          </div>
+          {searchOpen && suggestions.length > 0 && (
+            <ul className="absolute left-0 top-full z-20 mt-2 max-h-56 w-48 overflow-y-auto rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+              {suggestions.map((name, i) => (
+                <li key={name}>
+                  <button
+                    onMouseDown={() => { router.push(`/user/${name}`); setSearchOpen(false); setSearchQuery('') }}
+                    onMouseEnter={() => setActiveIdx(i)}
+                    className={`w-full px-4 py-2 text-left text-sm transition-colors ${i === activeIdx ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50' : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800/50'}`}
+                  >
+                    {name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
         {/* Filter dropdown */}
         <div className="relative" ref={dropdownRef}>
@@ -265,6 +328,15 @@ export default function DatasetExplorer({ datasets }: { datasets: Dataset[] }) {
         </div>
       )}
     </div>
+  )
+}
+
+function SearchIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 text-zinc-400">
+      <circle cx="6" cy="6" r="4.5" />
+      <path d="M9.5 9.5L13 13" />
+    </svg>
   )
 }
 
