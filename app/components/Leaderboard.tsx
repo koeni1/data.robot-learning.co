@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
 
 interface Dataset {
@@ -26,7 +29,7 @@ function aggregateByUser(datasets: Dataset[]): UserStats[] {
     const u = map.get(username)!
     u.episodes += ds.episodes ?? 0
     u.featured += ds.featured ? 1 : 0
-    if (ds.frames != null && ds.fps != null && ds.fps > 0) {
+    if (ds.featured && ds.frames != null && ds.fps != null && ds.fps > 0) {
       u.hours = (u.hours ?? 0) + ds.frames / ds.fps / 3600
     }
   }
@@ -49,25 +52,46 @@ function CategoryPodium({
 }) {
   return (
     <div>
-      <p className="mb-3 text-xs font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-        {title}
-      </p>
+      {title && (
+        <p className="mb-3 text-xs font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500 text-center">
+          {title}
+        </p>
+      )}
       <div className="flex flex-col gap-2">
         {entries.map((entry, i) => {
-          const m = medals[i]
+          if (i < 3) {
+            const m = medals[i]
+            return (
+              <Link
+                key={entry.username}
+                href={`/user/${entry.username}`}
+                className={`flex items-center gap-3 rounded-xl border ${m.bg} ${m.border} px-4 py-3 transition-shadow hover:shadow-sm`}
+              >
+                <span className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold ${m.badge}`}>
+                  {i + 1}
+                </span>
+                <span className="min-w-0 flex-1 truncate font-medium text-zinc-900 dark:text-zinc-50">
+                  {entry.username}
+                </span>
+                <span className={`flex-shrink-0 text-sm font-medium ${m.text}`}>
+                  {entry.value}
+                </span>
+              </Link>
+            )
+          }
           return (
             <Link
               key={entry.username}
               href={`/user/${entry.username}`}
-              className={`flex items-center gap-3 rounded-xl border ${m.bg} ${m.border} px-4 py-3 transition-shadow hover:shadow-sm`}
+              className="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
             >
-              <span className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold ${m.badge}`}>
+              <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center text-xs font-medium text-zinc-400 dark:text-zinc-500">
                 {i + 1}
               </span>
-              <span className="min-w-0 flex-1 truncate font-medium text-zinc-900 dark:text-zinc-50">
+              <span className="min-w-0 flex-1 truncate text-sm text-zinc-500 dark:text-zinc-400">
                 {entry.username}
               </span>
-              <span className={`flex-shrink-0 text-sm font-medium ${m.text}`}>
+              <span className="flex-shrink-0 text-xs text-zinc-400 dark:text-zinc-500">
                 {entry.value}
               </span>
             </Link>
@@ -79,35 +103,55 @@ function CategoryPodium({
 }
 
 export default function Leaderboard({ datasets }: { datasets: Dataset[] }) {
+  const [open, setOpen] = useState(true)
   const users = aggregateByUser(datasets)
-
-  const topEpisodes = [...users]
-    .sort((a, b) => b.episodes - a.episodes)
-    .slice(0, 3)
-    .map(u => ({ username: u.username, value: u.episodes.toLocaleString() + ' ep' }))
 
   const topHours = [...users]
     .filter(u => u.hours != null)
     .sort((a, b) => (b.hours ?? 0) - (a.hours ?? 0))
-    .slice(0, 3)
-    .map(u => ({ username: u.username, value: `~${Math.round((u.hours ?? 0) * 10) / 10}h` }))
-
-  const topFeatured = [...users]
-    .filter(u => u.featured > 0)
-    .sort((a, b) => b.featured - a.featured)
-    .slice(0, 3)
-    .map(u => ({ username: u.username, value: u.featured + (u.featured === 1 ? ' dataset' : ' datasets') }))
+    .slice(0, 10)
+    .map(u => {
+      const totalMinutes = Math.round((u.hours ?? 0) * 60)
+      const h = Math.floor(totalMinutes / 60)
+      const m = totalMinutes % 60
+      const value = h > 0 ? (m > 0 ? `${h}h ${m}m` : `${h}h`) : `${m}m`
+      return { username: u.username, value }
+    })
 
   return (
-    <section className="mb-12">
-      <h2 className="mb-6 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-        Leaderboards
-      </h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <CategoryPodium title="Most Episodes" entries={topEpisodes} />
-        <CategoryPodium title="Most Hours" entries={topHours} />
-        <CategoryPodium title="Most Featured" entries={topFeatured} />
+    <div className={`flex-shrink-0 transition-all duration-300 ${open ? 'w-72' : 'w-10'}`}>
+      <div className="sticky top-6">
+        {open ? (
+          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5">
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Top Contributors</h2>
+                <p className="text-xs text-zinc-400 dark:text-zinc-500">Featured</p>
+              </div>
+              <button
+                onClick={() => setOpen(false)}
+                className="rounded-lg p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Collapse leaderboard"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <CategoryPodium title="" entries={topHours} />
+          </div>
+        ) : (
+          <button
+            onClick={() => setOpen(true)}
+            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+            aria-label="Expand leaderboard"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        )}
       </div>
-    </section>
+    </div>
   )
 }

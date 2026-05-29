@@ -1,0 +1,9 @@
+{
+  "repo": "Gongsta/trlc_tshirt_folding",
+  "preview_key": "observation.images.top",
+  "label": "T-Shirt Folding",
+  "description": "Bimanual cloth manipulation where the robot learns to fold a t-shirt from teleoperated demonstrations. One of our most complex manipulation tasks deformable, high-DOF, and sensitive to grasp placement.",
+  "episodes": 532,
+  "frames": 1106053,
+  "fps": 30
+}
